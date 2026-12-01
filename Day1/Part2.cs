@@ -6,6 +6,21 @@ public class Part2 : IAocBase
 {
     public static void Run(List<string> input)
     {
-        throw new NotImplementedException();
+        var dict = new Dictionary<int, int>();
+
+        foreach (var i in input)
+        {
+            var inputAsInt = int.Parse(i);
+
+            if (!dict.TryAdd(inputAsInt, 1))
+                dict[inputAsInt]++;
+        }
+
+        var result = dict.OrderBy(x => x.Value)
+            .Take(3)
+            .Select(x => x.Key)
+            .Aggregate((a, b) => a * b);
+
+        Console.WriteLine(result);
     }
 }

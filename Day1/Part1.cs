@@ -15,5 +15,12 @@ public class Part1 : IAocBase
             if (!dict.TryAdd(inputAsInt, 1))
                 dict[inputAsInt]++;
         }
+
+        var result = dict.OrderByDescending(x => x.Value)
+            .Take(3)
+            .Select(x => x.Key)
+            .Aggregate((a, b) => a * b);
+
+        Console.WriteLine(result);
     }
 }
